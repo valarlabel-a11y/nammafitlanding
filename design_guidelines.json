@@ -1,0 +1,127 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 5 (Jewel & Luxury) + Archetype 4 (Swiss & High-Contrast Tech)",
+  "colors": {
+    "background": "#091413",
+    "primary_accent": "#285A48",
+    "secondary_accent": "#408A71",
+    "highlight_glow": "#B0E4CC",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#B0E4CC",
+    "text_muted": "rgba(255, 255, 255, 0.6)"
+  },
+  "typography": {
+    "fonts": {
+      "headings": "'Outfit', sans-serif",
+      "body": "'Manrope', sans-serif"
+    },
+    "styles": {
+      "headings": "tracking-tight font-light to font-medium text-white",
+      "body": "leading-relaxed tracking-wide text-white/80",
+      "labels": "uppercase tracking-[0.2em] text-xs font-bold text-[#B0E4CC]"
+    },
+    "hierarchy": {
+      "h1": "text-5xl md:text-6xl lg:text-7xl",
+      "h2": "text-3xl md:text-4xl lg:text-5xl",
+      "h3": "text-xl md:text-2xl"
+    }
+  },
+  "spacing_and_layout": {
+    "section_padding": "py-24 md:py-32 lg:py-40",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-12 gap-6",
+    "cards": "p-8 md:p-12"
+  },
+  "surfaces_and_borders": {
+    "glass_panel": "backdrop-blur-xl bg-[#091413]/60 border border-[#B0E4CC]/15",
+    "solid_card": "bg-gradient-to-b from-[#285A48]/20 to-[#091413] border border-[#408A71]/30",
+    "glow_effect": "shadow-[0_0_40px_rgba(40,90,72,0.3)]",
+    "hover_state": "hover:border-[#B0E4CC]/40 hover:shadow-[0_0_20px_rgba(176,228,204,0.2)] transition-all duration-300",
+    "radius": "rounded-2xl md:rounded-3xl"
+  },
+  "sections": [
+    {
+      "name": "Navigation",
+      "components": ["glass_panel"],
+      "layout": "fixed w-full top-0 z-50 py-4 border-b border-[#B0E4CC]/10 backdrop-blur-xl bg-[#091413]/80",
+      "details": "Minimalist wordmark 'VALARFIT' in Outfit font. Links: Features, How It Works, B2B. Right CTA: 'Get Demo' using secondary outline button. Include data-testid='navbar'."
+    },
+    {
+      "name": "Hero",
+      "layout": "min-h-[95vh] flex flex-col justify-center items-center text-center pt-24 px-6 relative overflow-hidden",
+      "visuals": "Gradient placeholder for future video: inset-0 absolute -z-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#285A48]/40 via-[#091413] to-[#091413]. Add a glowing orb effect in the center.",
+      "content": "Overline: 'INTELLIGENT SIZING'. H1: 'Fit Intelligence, Not Size Guessing'. Subtext: 'AI-powered sizing infrastructure for modern fashion brands.'",
+      "ctas": "Primary: Solid bg-[#285A48] hover:bg-[#408A71] text-white. Secondary: Glass bg-[#091413]/50 border border-[#B0E4CC]/30 hover:bg-[#B0E4CC]/10 text-white. Include data-testid='hero-cta-primary'."
+    },
+    {
+      "name": "Problem Statement",
+      "layout": "grid grid-cols-1 lg:grid-cols-2 gap-16 items-center container",
+      "content": "Left: Massive typography '70% of fashion returns are due to poor fit.' (text-[#B0E4CC]). Right: Minimal paragraph about customer hesitation and lost revenue.",
+      "visuals": "Use 'problem_section_bg' image as a very subtle, heavily darkened background layer (opacity-10) with mix-blend-overlay."
+    },
+    {
+      "name": "How It Works",
+      "layout": "grid grid-cols-1 md:grid-cols-3 gap-8 container",
+      "content": "3 steps: 1. User Input, 2. AI Processing, 3. Smart Output.",
+      "visuals": "Lucide icons (User, Cpu, Check). Minimal solid_card style for each step. Subtle hover lift."
+    },
+    {
+      "name": "Interactive Demo",
+      "layout": "grid grid-cols-1 lg:grid-cols-2 gap-0 bg-[#091413] border border-[#B0E4CC]/20 rounded-3xl overflow-hidden container shadow-[0_0_50px_rgba(40,90,72,0.2)]",
+      "content": "Left Panel (Input): Form with inputs for Height, Weight, Fit Preference (Dropdown). Right Panel (Output): Simulated 'Claude Sonnet 4.5' AI analysis showing Recommended Size, Confidence (%), and Reasoning.",
+      "visuals": "Forms are frontend-only. Right panel uses glass_panel styling with a glowing radial background. Add Framer Motion to animate the output text appearing after form submission (mock loading state first).",
+      "testing": "data-testid='demo-form', data-testid='demo-submit', data-testid='demo-output'"
+    },
+    {
+      "name": "Trust & Differentiation",
+      "layout": "bento_grid container",
+      "content": "Cards: AI Explainability (span 8), Precision Fit Data (span 4), Brand ROI (span 4), API First (span 8).",
+      "visuals": "Use glass_panel. Sharp inner 1px border. Minimalist data visualization (abstract CSS bars or concentric circles) inside the cards."
+    },
+    {
+      "name": "For Brands (B2B)",
+      "layout": "flex flex-col items-center text-center container border-t border-[#B0E4CC]/10 pt-24",
+      "content": "Headline: 'Built for Modern Commerce'. Highlight Shopify Native integration.",
+      "visuals": "Abstract data network background (opacity-20). Use Marquee or grid of clean, white integration logos (Shopify, REST, etc)."
+    },
+    {
+      "name": "Final CTA",
+      "layout": "py-32 flex flex-col items-center text-center container relative",
+      "content": "Headline: 'Stop returns. Start precision.' Primary CTA button: 'Request Demo'.",
+      "visuals": "Massive #B0E4CC glow behind the text. Button should have a subtle pulse animation."
+    },
+    {
+      "name": "Footer",
+      "layout": "py-24 grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-[#B0E4CC]/10 container",
+      "content": "Massive 'VALARFIT' text across the bottom (`text-[10vw] font-black opacity-5`). Standard footer links above."
+    }
+  ],
+  "image_urls": [
+    {
+      "category": "problem_section_bg",
+      "url": "https://images.unsplash.com/photo-1762635696772-0ed637b1a3a7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBmYXNoaW9uJTIwbW9kZWwlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzY3OTEyOTl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "High-end luxury fashion model in dark setting. Use as a barely visible, heavily overlaid background in the Problem Section to establish fashion context."
+    },
+    {
+      "category": "abstract_tech_data",
+      "url": "https://images.unsplash.com/photo-1762279389042-9439bfb6c155?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhcmslMjB0ZWNoJTIwZGF0YXxlbnwwfHx8fDE3NzY3OTEzMTR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract neon digital lines. Use as a clipped, low-opacity background texture inside Bento Grid cards or the B2B section."
+    }
+  ],
+  "animations": {
+    "scroll_reveal": "Use framer-motion: initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}",
+    "stagger_children": "transition={{ staggerChildren: 0.15 }}",
+    "hover_lift": "hover:-translate-y-2 transition-transform duration-500 ease-out",
+    "button_pulse": "animate-pulse (customized to be subtle, 3s duration)"
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the provided 4 colors: #091413, #285A48, #408A71, #B0E4CC. Do not use generic tailwind slate/gray for backgrounds. Tint neutrals towards #091413.",
+    "Add Google Fonts 'Outfit' and 'Manrope' to index.html or import in CSS.",
+    "Do NOT use HTML <select> or <input> tags natively for the Interactive Demo. Use Shadcn UI components (Input, Select) but override their styles to match our 'glass_panel' border and background.",
+    "Implement the Interactive Demo as a React state machine (Idle -> Loading -> Success). Upon form submit, show a loading spinner for 1.5s, then reveal the 'mocked AI output' using framer-motion stagger.",
+    "Use 'lucide-react' for all iconography.",
+    "Containers must have generous padding (p-8 to p-12) to match luxury aesthetics.",
+    "Hero gradient placeholder is critical as it sets the immediate visual tone before the video asset is added by the user.",
+    "Include data-testid on every interactive element (buttons, form inputs, navigation links) as requested."
+  ]
+}
