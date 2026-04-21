@@ -1,50 +1,40 @@
-import { useEffect } from "react";
+import React from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import Navbar from "@/components/valar/Navbar";
+import Hero from "@/components/valar/Hero";
+import ProblemSection from "@/components/valar/ProblemSection";
+import HowItWorks from "@/components/valar/HowItWorks";
+import InteractiveDemo from "@/components/valar/InteractiveDemo";
+import Differentiation from "@/components/valar/Differentiation";
+import ForBrands from "@/components/valar/ForBrands";
+import FinalCTA from "@/components/valar/FinalCTA";
+import Footer from "@/components/valar/Footer";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function Landing() {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="relative min-h-screen bg-[#091413] text-white font-body overflow-x-hidden">
+      <Navbar />
+      <main>
+        <Hero />
+        <ProblemSection />
+        <HowItWorks />
+        <InteractiveDemo />
+        <Differentiation />
+        <ForBrands />
+        <FinalCTA />
+      </main>
+      <Footer />
     </div>
   );
-};
+}
 
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Landing />} />
         </Routes>
       </BrowserRouter>
     </div>
