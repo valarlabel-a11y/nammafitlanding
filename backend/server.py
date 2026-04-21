@@ -24,6 +24,12 @@ db = client[os.environ["DB_NAME"]]
 
 EMERGENT_LLM_KEY = os.environ.get("EMERGENT_LLM_KEY")
 
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
+logger = logging.getLogger(__name__)
+
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
@@ -143,9 +149,9 @@ async def size_recommendation(payload: SizeRecommendationRequest):
     except json.JSONDecodeError:
         logger.exception("Failed to parse LLM JSON output")
         raise HTTPException(status_code=502, detail="Invalid AI response format")
-    except Exception as e:
+    except Exception:
         logger.exception("LLM size-recommendation error")
-        raise HTTPException(status_code=500, detail=f"AI sizing failed: {e}")
+        raise HTTPException(status_code=500, detail="AI sizing temporarily unavailable")
 
 
 app.include_router(api_router)
