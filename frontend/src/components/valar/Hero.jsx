@@ -9,13 +9,39 @@ export default function Hero() {
       data-testid="hero-section"
       className="relative min-h-[100vh] flex flex-col items-center justify-center px-6 pt-28 pb-24 overflow-hidden"
     >
-      {/* Gradient placeholder for future video */}
+      {/* Background video (fabric/abstract flow) with palette vignette */}
+      <div aria-hidden className="absolute inset-0 -z-30 bg-[#091413]" />
+      <video
+        data-testid="hero-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 w-full h-full object-cover opacity-55"
+      >
+        <source
+          src="https://videos.pexels.com/video-files/7710243/7710243-uhd_2560_1440_30fps.mp4"
+          type="video/mp4"
+        />
+      </video>
+      {/* Green tint to unify video with palette */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-20"
+        className="absolute inset-0 -z-10 mix-blend-multiply pointer-events-none"
         style={{
           background:
-            "radial-gradient(1200px 700px at 50% 35%, rgba(64,138,113,0.45) 0%, rgba(40,90,72,0.22) 32%, rgba(9,20,19,1) 70%)",
+            "linear-gradient(180deg, rgba(40,90,72,0.55) 0%, rgba(9,20,19,0.9) 100%)",
+        }}
+      />
+      {/* Soft radial highlight behind headline */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(900px 520px at 50% 38%, rgba(176,228,204,0.10) 0%, rgba(9,20,19,0) 65%)",
         }}
       />
       <div className="valar-orb -z-10 top-[-120px] left-1/2 -translate-x-1/2" />

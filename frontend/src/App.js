@@ -5,7 +5,7 @@ import Navbar from "@/components/valar/Navbar";
 import Hero from "@/components/valar/Hero";
 import ProblemSection from "@/components/valar/ProblemSection";
 import HowItWorks from "@/components/valar/HowItWorks";
-import InteractiveDemo from "@/components/valar/InteractiveDemo";
+import Infrastructure from "@/components/valar/Infrastructure";
 import Differentiation from "@/components/valar/Differentiation";
 import ForBrands from "@/components/valar/ForBrands";
 import FinalCTA from "@/components/valar/FinalCTA";
@@ -19,7 +19,7 @@ function Landing() {
         <Hero />
         <ProblemSection />
         <HowItWorks />
-        <InteractiveDemo />
+        <Infrastructure />
         <Differentiation />
         <ForBrands />
         <FinalCTA />
