@@ -8,7 +8,6 @@ import {
   Globe2,
   Code2,
   MoreHorizontal,
-  GitBranch,
   Network,
   Sparkles,
   Brain,
@@ -108,7 +107,7 @@ export default function Infrastructure() {
           />
           {/* horizontal scroll container */}
           <div className="overflow-x-auto -mx-6 md:-mx-12 px-6 md:px-12 pb-3 valar-h-scroll">
-            <div className="flex items-stretch gap-2 min-w-[1280px]">
+            <div className="flex items-stretch gap-3 min-w-[1080px]">
             {/* Tier 1: Platforms column */}
             <Column
               label="Platforms & APIs"
@@ -154,20 +153,20 @@ export default function Infrastructure() {
 
             <HConnector variant="fan-right" count={7} />
 
-            {/* Tier 2: Integration Layer */}
+            {/* Tier 2: Integration + Gateway (combined) */}
             <Column
-              label="Integration"
-              width="w-[210px]"
-              testid="infra-tier-integration"
+              label="Integration & Gateway"
+              width="w-[260px]"
+              testid="infra-tier-gateway"
             >
               <ColumnCard
-                icon={GitBranch}
-                title="Integration Layer"
-                subtitle="Webhooks · Connectors · Sync"
-                testid="infra-integration-layer"
+                icon={Network}
+                title="Integration & Gateway"
+                subtitle="Webhooks · Connectors · Routing"
+                testid="infra-integration-gateway"
               >
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {["webhooks", "connectors", "sync"].map((t) => (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {["webhooks", "connectors", "sync", "routing"].map((t) => (
                     <span
                       key={t}
                       className="text-[9.5px] tracking-[0.18em] uppercase text-white/55 px-2 py-0.5 rounded-full border border-[#B0E4CC]/15 bg-[#091413]/60"
@@ -176,24 +175,7 @@ export default function Infrastructure() {
                     </span>
                   ))}
                 </div>
-              </ColumnCard>
-            </Column>
-
-            <HConnector variant="straight" delay={0.4} />
-
-            {/* Tier 3: API Gateway */}
-            <Column
-              label="Gateway"
-              width="w-[210px]"
-              testid="infra-tier-gateway"
-            >
-              <ColumnCard
-                icon={Network}
-                title="API Gateway"
-                subtitle="Routing & Processing"
-                testid="infra-api-gateway"
-              >
-                <div className="mt-4 space-y-1.5">
+                <div className="mt-3 space-y-1.5">
                   <div className="rounded-md border border-[#B0E4CC]/10 bg-[#091413]/70 px-2 py-1 font-mono text-[10.5px] text-white/70">
                     <span className="text-[#B0E4CC]">POST</span>{" "}
                     <span className="text-white/55">/v1/fit/recommend</span>
@@ -206,9 +188,9 @@ export default function Infrastructure() {
               </ColumnCard>
             </Column>
 
-            <HConnector variant="straight" delay={0.8} />
+            <HConnector variant="straight" delay={0.4} />
 
-            {/* Tier 4: Intelligence Engine — centerpiece */}
+            {/* Tier 3: Intelligence Engine — centerpiece */}
             <Column
               label="Core"
               width="w-[300px]"
