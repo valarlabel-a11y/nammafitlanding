@@ -55,7 +55,7 @@ export default function ForBrands() {
               <span className="italic text-[#B0E4CC]">API-first, always.</span>
             </h2>
             <p className="mt-6 text-white/65 leading-relaxed max-w-lg">
-              Drop ValarFit into any PDP with a single script tag, or pipe
+              Drop NammaFit into any PDP with a single script tag, or pipe
               recommendations through our SDK and webhooks. Shopify-native out
               of the box — extensible everywhere else.
             </p>

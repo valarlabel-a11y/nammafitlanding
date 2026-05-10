@@ -88,7 +88,7 @@ export default function Infrastructure() {
             infrastructure.
           </h2>
           <p className="mt-5 text-white/60 leading-relaxed max-w-2xl">
-            ValarFit integrates across commerce platforms and APIs to deliver
+            NammaFit integrates across commerce platforms and APIs to deliver
             intelligent fit recommendations for customers and actionable
             analytics for merchants.
           </p>
@@ -221,7 +221,7 @@ export default function Infrastructure() {
                     Core
                   </div>
                   <h3 className="mt-3 font-display text-[1.5rem] leading-tight text-white tracking-tight font-light">
-                    ValarFit{" "}
+                    NammaFit{" "}
                     <span className="italic text-[#B0E4CC] block">
                       Intelligence Engine
                     </span>

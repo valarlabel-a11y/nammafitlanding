@@ -543,7 +543,7 @@ function LoadingView() {
       </div>
 
       <div className="relative mt-6 text-[10px] uppercase tracking-[0.32em] text-[#B0E4CC]/85 font-semibold">
-        ValarFit Engine
+        NammaFit Engine
       </div>
 
       <h3 className="relative mt-3 font-display text-2xl md:text-3xl text-white tracking-tight font-light">
@@ -607,7 +607,7 @@ function ResultView({ result, onTryAgain }) {
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[#B0E4CC]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#B0E4CC] animate-valar-pulse" />
-          ValarFit Engine
+          NammaFit Engine
         </div>
         <button
           type="button"

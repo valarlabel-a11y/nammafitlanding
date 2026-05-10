@@ -47,7 +47,7 @@ export default function Differentiation() {
           className="max-w-2xl"
         >
           <div className="text-[11px] uppercase tracking-[0.3em] text-[#B0E4CC]/80 font-semibold mb-5">
-            Why ValarFit
+            Why NammaFit
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-light tracking-tight leading-[1.1]">
             Not another size chart.

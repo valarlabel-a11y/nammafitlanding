@@ -26,7 +26,7 @@ export default function Navbar() {
           data-testid="nav-brand"
           className="font-display text-[1.25rem] md:text-[1.35rem] font-semibold tracking-[0.25em] text-white"
         >
-          VALAR<span className="text-[#B0E4CC]">FIT</span>
+          NAMMA<span className="text-[#B0E4CC]">FIT</span>
         </a>
 
         <ul className="hidden md:flex items-center gap-10">

@@ -32,7 +32,7 @@ export default function TryValarFitModal({ open, onOpenChange }) {
                 </div>
                 <DialogPrimitive.Title className="mt-2 font-display text-2xl md:text-3xl font-light tracking-tight text-white">
                   Try{" "}
-                  <span className="italic text-[#B0E4CC]">ValarFit</span> in
+                  <span className="italic text-[#B0E4CC]">NammaFit</span> in
                   real time.
                 </DialogPrimitive.Title>
                 <p className="mt-1 text-white/55 text-sm">

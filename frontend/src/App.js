@@ -11,15 +11,20 @@ import ForBrands from "@/components/valar/ForBrands";
 import FinalCTA from "@/components/valar/FinalCTA";
 import Footer from "@/components/valar/Footer";
 import TryValarFitModal from "@/components/valar/TryValarFitModal";
+import TryDisclaimerModal from "@/components/valar/TryDisclaimerModal";
 
 function Landing() {
+  const [disclaimerOpen, setDisclaimerOpen] = React.useState(false);
   const [tryOpen, setTryOpen] = React.useState(false);
+
+  const handleTryClick = () => setDisclaimerOpen(true);
+  const handleDisclaimerConfirm = () => setTryOpen(true);
 
   return (
     <div className="relative min-h-screen bg-[#091413] text-white font-body overflow-x-hidden">
       <Navbar />
       <main>
-        <Hero onTryClick={() => setTryOpen(true)} />
+        <Hero onTryClick={handleTryClick} />
         <ProblemSection />
         <HowItWorks />
         <Infrastructure />
@@ -28,6 +33,12 @@ function Landing() {
         <FinalCTA />
       </main>
       <Footer />
+
+      <TryDisclaimerModal
+        open={disclaimerOpen}
+        onOpenChange={setDisclaimerOpen}
+        onConfirm={handleDisclaimerConfirm}
+      />
       <TryValarFitModal open={tryOpen} onOpenChange={setTryOpen} />
     </div>
   );

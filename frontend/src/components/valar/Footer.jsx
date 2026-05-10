@@ -26,7 +26,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto mt-16 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-[#B0E4CC]/10 pt-8 text-xs text-white/45 tracking-widest uppercase">
-        <div>© {new Date().getFullYear()} ValarFit Labs</div>
+        <div>© {new Date().getFullYear()} NammaFit Labs</div>
         <div className="flex gap-6">
           <a href="#" className="hover:text-[#B0E4CC]">Privacy</a>
           <a href="#" className="hover:text-[#B0E4CC]">Terms</a>
@@ -42,7 +42,7 @@ export default function Footer() {
           color: "rgba(176,228,204,0.045)",
         }}
       >
-        VALARFIT
+        NAMMAFIT
       </div>
     </footer>
   );

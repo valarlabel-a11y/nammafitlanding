@@ -110,7 +110,7 @@ export default function Hero({ onTryClick }) {
             onClick={onTryClick}
             className="glow-ring inline-flex items-center gap-2 rounded-full border border-[#B0E4CC]/30 bg-[#091413]/60 px-7 py-3.5 text-white text-sm font-medium tracking-wide hover:bg-[#B0E4CC]/10"
           >
-            Try ValarFit
+            Try NammaFit
           </button>
         </div>
       </motion.div>
