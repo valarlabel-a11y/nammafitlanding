@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-export default function Hero() {
+export default function Hero({ onTryClick }) {
   return (
     <section
       id="top"
@@ -104,13 +104,14 @@ export default function Hero() {
               className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </a>
-          <a
+          <button
+            type="button"
             data-testid="hero-cta-secondary"
-            href="#demo"
+            onClick={onTryClick}
             className="glow-ring inline-flex items-center gap-2 rounded-full border border-[#B0E4CC]/30 bg-[#091413]/60 px-7 py-3.5 text-white text-sm font-medium tracking-wide hover:bg-[#B0E4CC]/10"
           >
             Try ValarFit
-          </a>
+          </button>
         </div>
       </motion.div>
 

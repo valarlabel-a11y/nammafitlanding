@@ -10,13 +10,16 @@ import Differentiation from "@/components/valar/Differentiation";
 import ForBrands from "@/components/valar/ForBrands";
 import FinalCTA from "@/components/valar/FinalCTA";
 import Footer from "@/components/valar/Footer";
+import TryValarFitModal from "@/components/valar/TryValarFitModal";
 
 function Landing() {
+  const [tryOpen, setTryOpen] = React.useState(false);
+
   return (
     <div className="relative min-h-screen bg-[#091413] text-white font-body overflow-x-hidden">
       <Navbar />
       <main>
-        <Hero />
+        <Hero onTryClick={() => setTryOpen(true)} />
         <ProblemSection />
         <HowItWorks />
         <Infrastructure />
@@ -25,6 +28,7 @@ function Landing() {
         <FinalCTA />
       </main>
       <Footer />
+      <TryValarFitModal open={tryOpen} onOpenChange={setTryOpen} />
     </div>
   );
 }
