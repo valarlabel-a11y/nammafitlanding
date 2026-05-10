@@ -122,6 +122,25 @@ body {
     animation: valar-marquee 38s linear infinite;
 }
 
+/* Hide horizontal scrollbar but keep functionality */
+.valar-h-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(176, 228, 204, 0.25) transparent;
+}
+.valar-h-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+.valar-h-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.valar-h-scroll::-webkit-scrollbar-thumb {
+    background: rgba(176, 228, 204, 0.2);
+    border-radius: 8px;
+}
+.valar-h-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(176, 228, 204, 0.45);
+}
+
 /* Subtle pulse */
 @keyframes valar-pulse {
     0%,

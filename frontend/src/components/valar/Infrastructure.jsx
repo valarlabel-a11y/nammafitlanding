@@ -7,6 +7,7 @@ import {
   Wallet,
   Globe2,
   Code2,
+  MoreHorizontal,
   GitBranch,
   Network,
   Sparkles,
@@ -25,6 +26,7 @@ const platforms = [
   { label: "Instamojo", icon: Wallet },
   { label: "Custom Stores", icon: Globe2 },
   { label: "APIs", icon: Code2 },
+  { label: "Many more", icon: MoreHorizontal },
 ];
 
 const reveal = {
@@ -93,9 +95,20 @@ export default function Infrastructure() {
           </p>
         </motion.div>
 
-        {/* ===== HORIZONTAL FLOW (desktop ≥ lg) ===== */}
-        <div className="mt-16 hidden lg:block">
-          <div className="flex items-stretch gap-2">
+        {/* ===== HORIZONTAL FLOW (all viewports — scrolls horizontally on tablet/mobile) ===== */}
+        <div className="mt-14 relative">
+          {/* edge fade hints (visible only when content overflows) */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 z-10 bg-gradient-to-r from-[#091413] to-transparent"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 z-10 bg-gradient-to-l from-[#091413] to-transparent"
+          />
+          {/* horizontal scroll container */}
+          <div className="overflow-x-auto -mx-6 md:-mx-12 px-6 md:px-12 pb-3 valar-h-scroll">
+            <div className="flex items-stretch gap-2 min-w-[1280px]">
             {/* Tier 1: Platforms column */}
             <Column
               label="Platforms & APIs"
@@ -139,7 +152,7 @@ export default function Infrastructure() {
               </motion.div>
             </Column>
 
-            <HConnector variant="fan-right" />
+            <HConnector variant="fan-right" count={7} />
 
             {/* Tier 2: Integration Layer */}
             <Column
@@ -416,12 +429,13 @@ export default function Infrastructure() {
                 </motion.div>
               </motion.div>
             </Column>
+            </div>
           </div>
-        </div>
-
-        {/* ===== VERTICAL FLOW (mobile + tablet) ===== */}
-        <div className="mt-12 lg:hidden">
-          <VerticalFlow />
+          {/* scroll hint (mobile/tablet only) */}
+          <div className="mt-4 flex md:hidden items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-white/35">
+            <span>Swipe</span>
+            <span className="h-px flex-1 bg-gradient-to-r from-[#B0E4CC]/30 to-transparent" />
+          </div>
         </div>
       </div>
     </section>
@@ -495,8 +509,8 @@ function ColumnCard({ icon: Icon, title, subtitle, testid, children }) {
 }
 
 /* Horizontal connectors (left → right flow) */
-function HConnector({ variant = "straight", delay = 0 }) {
-  const id = `vf-h-${variant}-${Math.round(delay * 10)}`;
+function HConnector({ variant = "straight", delay = 0, count = 6 }) {
+  const id = `vf-h-${variant}-${Math.round(delay * 10)}-${count}`;
   return (
     <div
       aria-hidden
@@ -510,7 +524,7 @@ function HConnector({ variant = "straight", delay = 0 }) {
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#B0E4CC" stopOpacity="0.05" />
-            <stop offset="50%" stopColor="#B0E4CC" stopOpacity="0.55" />
+            <stop offset="50%" stopColor="#B0E4CC" stopOpacity="0.65" />
             <stop offset="100%" stopColor="#B0E4CC" stopOpacity="0.05" />
           </linearGradient>
         </defs>
@@ -522,14 +536,14 @@ function HConnector({ variant = "straight", delay = 0 }) {
             x2="100"
             y2="50"
             stroke={`url(#${id})`}
-            strokeWidth="0.6"
+            strokeWidth="0.7"
             strokeDasharray="3 3"
           >
             <animate
               attributeName="stroke-dashoffset"
-              from="20"
+              from="24"
               to="0"
-              dur="2.6s"
+              dur="1.6s"
               begin={`${delay}s`}
               repeatCount="indefinite"
             />
@@ -537,23 +551,23 @@ function HConnector({ variant = "straight", delay = 0 }) {
         )}
 
         {variant === "fan-right" &&
-          Array.from({ length: 6 }).map((_, i) => {
-            const y = ((i + 0.5) / 6) * 100;
+          Array.from({ length: count }).map((_, i) => {
+            const y = ((i + 0.5) / count) * 100;
             return (
               <path
                 key={i}
                 d={`M 0 ${y} C 50 ${y}, 50 50, 100 50`}
                 stroke={`url(#${id})`}
-                strokeWidth="0.5"
+                strokeWidth="0.55"
                 fill="none"
                 strokeDasharray="3 3"
               >
                 <animate
                   attributeName="stroke-dashoffset"
-                  from="20"
+                  from="24"
                   to="0"
-                  dur="2.6s"
-                  begin={`${i * 0.08}s`}
+                  dur="1.6s"
+                  begin={`${i * 0.06}s`}
                   repeatCount="indefinite"
                 />
               </path>
@@ -565,174 +579,36 @@ function HConnector({ variant = "straight", delay = 0 }) {
             <path
               d="M 0 50 C 50 50, 50 22, 100 22"
               stroke={`url(#${id})`}
-              strokeWidth="0.6"
+              strokeWidth="0.7"
               fill="none"
               strokeDasharray="3 3"
             >
               <animate
                 attributeName="stroke-dashoffset"
-                from="20"
+                from="24"
                 to="0"
-                dur="2.6s"
+                dur="1.6s"
                 repeatCount="indefinite"
               />
             </path>
             <path
               d="M 0 50 C 50 50, 50 78, 100 78"
               stroke={`url(#${id})`}
-              strokeWidth="0.6"
+              strokeWidth="0.7"
               fill="none"
               strokeDasharray="3 3"
             >
               <animate
                 attributeName="stroke-dashoffset"
-                from="20"
+                from="24"
                 to="0"
-                dur="2.6s"
-                begin="0.4s"
+                dur="1.6s"
+                begin="0.3s"
                 repeatCount="indefinite"
               />
             </path>
           </>
         )}
-      </svg>
-    </div>
-  );
-}
-
-/* ---------- Vertical fallback for mobile ---------- */
-function VerticalFlow() {
-  return (
-    <div className="space-y-3">
-      <TierLabel>Commerce Platforms &amp; APIs</TierLabel>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-        {platforms.map((p) => {
-          const Icon = p.icon;
-          return (
-            <div
-              key={p.label}
-              className="rounded-xl glass px-3 py-2.5 flex items-center gap-2.5"
-            >
-              <div className="h-8 w-8 rounded-lg grid place-items-center bg-[#091413] border border-[#B0E4CC]/15 text-[#B0E4CC]">
-                <Icon size={13} />
-              </div>
-              <span className="text-[12.5px] text-white/85 font-medium truncate">
-                {p.label}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      <VConnector />
-
-      <ColumnCard
-        icon={GitBranch}
-        title="ValarFit Integration Layer"
-        subtitle="Webhooks · Connectors · Sync"
-      />
-      <VConnector />
-
-      <ColumnCard
-        icon={Network}
-        title="ValarFit API Gateway"
-        subtitle="Routing & Processing"
-      />
-      <VConnector />
-
-      <div className="relative rounded-3xl overflow-hidden conic-border">
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(500px 320px at 50% 50%, rgba(64,138,113,0.45), rgba(9,20,19,1) 70%)",
-          }}
-        />
-        <div className="relative px-5 py-10 text-center">
-          <div className="text-[10px] uppercase tracking-[0.3em] text-[#B0E4CC] font-semibold flex items-center justify-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B0E4CC] animate-valar-pulse" />
-            Core
-          </div>
-          <h3 className="mt-3 font-display text-2xl text-white tracking-tight font-light">
-            ValarFit{" "}
-            <span className="italic text-[#B0E4CC]">Intelligence Engine</span>
-          </h3>
-          <p className="mt-3 text-sm text-white/65">
-            Every recommendation explainable, every signal actionable.
-          </p>
-        </div>
-      </div>
-      <VConnector />
-
-      <div className="grid grid-cols-1 gap-3">
-        <div className="rounded-2xl glass p-5">
-          <div className="text-[10px] uppercase tracking-[0.24em] text-[#B0E4CC]/80 font-semibold">
-            Customer Experience
-          </div>
-          <h4 className="mt-1 font-display text-lg text-white">
-            Smart Fit Recommendations
-          </h4>
-          <div className="mt-3 text-white/70 text-sm">
-            Recommended Size{" "}
-            <span className="text-[#B0E4CC] font-display">M</span> · 94%
-            confidence
-          </div>
-        </div>
-        <div className="rounded-2xl glass p-5">
-          <div className="text-[10px] uppercase tracking-[0.24em] text-[#B0E4CC]/80 font-semibold">
-            Merchant Intelligence
-          </div>
-          <h4 className="mt-1 font-display text-lg text-white">
-            Analytics Dashboard
-          </h4>
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {[
-              { k: "−38%", v: "Returns" },
-              { k: "+21%", v: "AOV" },
-              { k: "94%", v: "Fit" },
-            ].map((m) => (
-              <div key={m.v} className="rounded-lg border border-[#B0E4CC]/10 p-2">
-                <div className="font-display text-base text-white">{m.k}</div>
-                <div className="text-[9px] uppercase tracking-[0.18em] text-white/45">
-                  {m.v}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function TierLabel({ children }) {
-  return (
-    <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-white/40">
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B0E4CC]/20 to-transparent" />
-      <span>{children}</span>
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B0E4CC]/20 to-transparent" />
-    </div>
-  );
-}
-
-function VConnector() {
-  return (
-    <div aria-hidden className="relative h-8 pointer-events-none">
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="w-full h-full"
-      >
-        <line
-          x1="50"
-          y1="0"
-          x2="50"
-          y2="100"
-          stroke="#B0E4CC"
-          strokeOpacity="0.3"
-          strokeWidth="0.5"
-          strokeDasharray="3 3"
-        />
       </svg>
     </div>
   );
