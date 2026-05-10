@@ -39,6 +39,56 @@ const slideRight = {
 };
 
 export default function Infrastructure() {
+  const scrollRef = React.useRef(null);
+
+  // Auto-scroll demo on mobile/tablet (≤1023px) when section enters viewport
+  React.useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const isCompact = window.matchMedia("(max-width: 1023px)");
+    if (!isCompact.matches) return;
+
+    let played = false;
+    let raf = 0;
+
+    const animate = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 4) return;
+      const start = el.scrollLeft;
+      const target = max;
+      const duration = 3000; // ms
+      const startTime = performance.now();
+      const ease = (t) => 1 - Math.pow(1 - t, 3); // easeOutCubic
+
+      const step = (now) => {
+        const t = Math.min(1, (now - startTime) / duration);
+        el.scrollLeft = start + (target - start) * ease(t);
+        if (t < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !played) {
+            played = true;
+            // Tiny delay so the user perceives the section first
+            setTimeout(animate, 350);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <section
       id="demo"
@@ -106,7 +156,10 @@ export default function Infrastructure() {
             className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 z-10 bg-gradient-to-l from-[#091413] to-transparent"
           />
           {/* horizontal scroll container */}
-          <div className="overflow-x-auto -mx-6 md:-mx-12 px-6 md:px-12 pb-3 valar-h-scroll">
+          <div
+            ref={scrollRef}
+            className="overflow-x-auto -mx-6 md:-mx-12 px-6 md:px-12 pb-3 valar-h-scroll scroll-smooth"
+          >
             <div className="flex items-stretch gap-3 min-w-[1080px]">
             {/* Tier 1: Platforms column */}
             <Column
