@@ -36,8 +36,8 @@ export default function TryValarFitModal({ open, onOpenChange }) {
                   real time.
                 </DialogPrimitive.Title>
                 <p className="mt-1 text-white/55 text-sm">
-                  Powered by Claude Sonnet 4.5 — every recommendation
-                  explainable.
+                  Tell us about you and get an explainable, precision-fit
+                  recommendation.
                 </p>
               </div>
 
