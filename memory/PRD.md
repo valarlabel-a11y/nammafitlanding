@@ -45,12 +45,15 @@ Build a premium, ultra-modern SaaS website for "ValarFit" — an AI-powered fit 
 - **Lazy loading**: `loading="lazy" decoding="async"` on the ForBrands hero image; YouTube iframe in ActionSpeaks is mounted only when section enters viewport (IntersectionObserver, 300px rootMargin); below-fold sections (ProblemSection, Differentiation, ForBrands, ActionSpeaks) use `content-visibility:auto` + `contain-intrinsic-size`.
 - **New `ActionSpeaks` section** (above Infrastructure): bold "Let action speak / instead of text." heading + cinematic 16:9 YouTube embed (currently `HGZ_6MwPyFc` at t=3763, swappable).
 - **ForBrands rework**: removed the `POST /v1/fit/recommend` code block and replaced it with a styled image card (model+rack image + overlaid "One script tag. Fit, decided in milliseconds." copy).
+- **SEO / OpenGraph package** added: full `<head>` meta in `frontend/index.html` (title, description, keywords, robots, canonical, OG, Twitter Card with 1200×630 Unsplash hero), JSON-LD `@graph` with Organization + WebSite + SoftwareApplication (offers=PreOrder/Early Access, areaServed=IN+Worldwide), plus `frontend/public/robots.txt` and `frontend/public/sitemap.xml`. Per-route titles for `/early-access` handled by `frontend/src/lib/seo.js` (`useDocumentMeta` hook).
 
 ## Backlog (P0 → P2)
 - P1: Reconcile NammaFit vs ValarFit branding across UI, backend strings, and PRD
 - P1: Replace the placeholder YouTube reel in ActionSpeaks with the brand's own production video
+- P1: Update canonical/og:url + sitemap host once the real domain is live (currently `https://nammafit.com/`)
 - P2: Refactor `InteractiveDemo.jsx` (~894 lines) into smaller components
+- P2: Generate a custom branded OG card via nano-banana (replace Unsplash placeholder)
+- P2: Add `/logo.png` asset referenced in Organization JSON-LD
 - P2: Dedicated /demo page with API explorer and live code snippet
 - P2: Add scroll-triggered parallax and section transitions
 - P2: i18n + testimonial / logos of partner brands
-- P2: SEO/meta tags, OpenGraph preview card

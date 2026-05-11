@@ -14,6 +14,7 @@ import {
   MessageSquare,
   Loader2,
 } from "lucide-react";
+import { useDocumentMeta } from "@/lib/seo";
 
 const BACKEND_URL =
   import.meta.env.REACT_APP_BACKEND_URL || "";
@@ -46,6 +47,11 @@ const initialForm = {
 };
 
 export default function EarlyAccess() {
+  useDocumentMeta({
+    title: "Join NammaFit Early Access — 12 Months Free Sizing API for Fashion Brands",
+    description:
+      "Apply for NammaFit Early Access. Free for 12 months: AI fit recommendation API, returns analytics, and priority onboarding for Shopify, WooCommerce, and custom apparel brands.",
+  });
   const [form, setForm] = React.useState(initialForm);
   const [submitting, setSubmitting] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState("");
