@@ -56,11 +56,22 @@ export default function Infrastructure() {
       if (max <= 4) return;
       const start = el.scrollLeft;
       const target = max;
-      const duration = 3000; // ms
+      const duration = 7000; // ms — ultra-smooth single pass
       const startTime = performance.now();
-      const ease = (t) => 1 - Math.pow(1 - t, 3); // easeOutCubic
+      // easeInOutCubic — gentle accel + decel, no abrupt start/stop, feels cinematic
+      const ease = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      // Bail out if the user interacts mid-animation (touch/wheel)
+      let interrupted = false;
+      const cancel = () => {
+        interrupted = true;
+      };
+      el.addEventListener("touchstart", cancel, { passive: true, once: true });
+      el.addEventListener("wheel", cancel, { passive: true, once: true });
 
       const step = (now) => {
+        if (interrupted) return;
         const t = Math.min(1, (now - startTime) / duration);
         el.scrollLeft = start + (target - start) * ease(t);
         if (t < 1) raf = requestAnimationFrame(step);
