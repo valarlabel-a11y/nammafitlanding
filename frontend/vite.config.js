@@ -18,11 +18,9 @@ export default defineConfig({
     strictPort: true,
     // Allow the Emergent preview domain (and any subdomain) through host check
     allowedHosts: true,
-    // HMR over HTTPS preview proxy — websocket must use port 443
-    hmr: {
-      clientPort: 443,
-      protocol: "wss",
-    },
+    // HMR disabled to prevent spurious reloads when the WebSocket reconnects
+    // through the HTTPS preview proxy. Code changes require a manual refresh.
+    hmr: false,
     watch: {
       ignored: [
         "**/node_modules/**",
