@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Menu } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const links = [
   { label: "Features", href: "#features" },
@@ -44,13 +45,18 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:block">
-          <a
-            data-testid="nav-cta-get-demo"
-            href="#final-cta"
-            className="glow-ring inline-flex items-center rounded-full border border-[#B0E4CC]/30 bg-[#091413]/50 px-5 py-2 text-sm tracking-wide text-white hover:bg-[#B0E4CC]/10"
+          <Link
+            data-testid="nav-cta-join-early-access"
+            to="/early-access"
+            className="glow-ring group inline-flex flex-col items-center rounded-2xl border border-[#B0E4CC]/30 bg-[#285A48] hover:bg-[#408A71] px-5 py-2 text-white transition"
           >
-            Get Demo
-          </a>
+            <span className="text-[13px] font-medium tracking-wide leading-tight">
+              Join Early Access
+            </span>
+            <span className="text-[9.5px] text-[#B0E4CC]/90 tracking-wide leading-tight mt-0.5">
+              12 months free for brands.
+            </span>
+          </Link>
         </div>
 
         <button
@@ -78,13 +84,18 @@ export default function Navbar() {
               </li>
             ))}
             <li>
-              <a
-                href="#final-cta"
+              <Link
+                to="/early-access"
                 onClick={() => setOpen(false)}
-                className="block mt-2 rounded-full border border-[#B0E4CC]/30 px-5 py-2 text-sm text-white text-center"
+                className="block mt-2 rounded-2xl bg-[#285A48] hover:bg-[#408A71] px-5 py-2.5 text-center transition"
               >
-                Get Demo
-              </a>
+                <span className="block text-[14px] font-medium tracking-wide text-white">
+                  Join Early Access
+                </span>
+                <span className="block text-[10.5px] text-[#B0E4CC]/90 tracking-wide mt-0.5">
+                  12 months free for brands.
+                </span>
+              </Link>
             </li>
           </ul>
         </div>

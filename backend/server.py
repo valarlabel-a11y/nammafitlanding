@@ -60,6 +60,29 @@ class SizeRecommendationResponse(BaseModel):
     explanation: str
 
 
+class EarlyAccessApplication(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    company_name: str = Field(..., min_length=1, max_length=200)
+    website: str = Field(..., min_length=1, max_length=300)
+    registration_no: str = Field(..., min_length=1, max_length=100)
+    gstin: Optional[str] = Field(default=None, max_length=50)
+    phone: str = Field(..., min_length=4, max_length=30)
+    email: str = Field(..., min_length=3, max_length=200)
+    reason: str = Field(..., min_length=10, max_length=2000)
+
+
+class EarlyAccessRecord(BaseModel):
+    id: str
+    company_name: str
+    website: str
+    registration_no: str
+    gstin: Optional[str] = None
+    phone: str
+    email: str
+    reason: str
+    created_at: str
+
+
 # ---------- Routes ----------
 @api_router.get("/")
 async def root():
@@ -152,6 +175,48 @@ async def size_recommendation(payload: SizeRecommendationRequest):
     except Exception:
         logger.exception("LLM size-recommendation error")
         raise HTTPException(status_code=500, detail="AI sizing temporarily unavailable")
+
+
+# ---------- Early Access ----------
+@api_router.post("/early-access", response_model=EarlyAccessRecord)
+async def submit_early_access(payload: EarlyAccessApplication):
+    """Save an early-access application from a prospective partner brand."""
+    # Lightweight email sanity check (avoid pulling email-validator dep)
+    email = payload.email.strip()
+    if "@" not in email or "." not in email.split("@")[-1]:
+        raise HTTPException(status_code=422, detail="Invalid email address")
+
+    record = {
+        "id": str(uuid.uuid4()),
+        "company_name": payload.company_name.strip(),
+        "website": payload.website.strip(),
+        "registration_no": payload.registration_no.strip(),
+        "gstin": (payload.gstin or "").strip() or None,
+        "phone": payload.phone.strip(),
+        "email": email,
+        "reason": payload.reason.strip(),
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        await db.early_access_applications.insert_one(record)
+    except Exception:
+        logger.exception("Failed to persist early-access application")
+        raise HTTPException(status_code=500, detail="Could not save application")
+    logger.info("Early-access application received: %s (%s)", record["company_name"], record["email"])
+    return EarlyAccessRecord(**record)
+
+
+@api_router.get("/early-access", response_model=List[EarlyAccessRecord])
+async def list_early_access(limit: int = 200):
+    """Admin: list submitted early-access applications, newest first."""
+    cursor = (
+        db.early_access_applications
+        .find({}, {"_id": 0})
+        .sort("created_at", -1)
+        .limit(min(max(limit, 1), 1000))
+    )
+    items = await cursor.to_list(length=limit)
+    return [EarlyAccessRecord(**i) for i in items]
 
 
 app.include_router(api_router)

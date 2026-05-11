@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Hero({ onTryClick }) {
   return (
@@ -88,17 +89,22 @@ export default function Hero({ onTryClick }) {
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            data-testid="hero-cta-primary"
-            href="#final-cta"
-            className="glow-ring group inline-flex items-center gap-2 rounded-full bg-[#285A48] hover:bg-[#408A71] px-7 py-3.5 text-white text-sm font-medium tracking-wide"
+          <Link
+            data-testid="hero-cta-join-early-access"
+            to="/early-access"
+            className="glow-ring group inline-flex flex-col items-center justify-center rounded-2xl bg-[#285A48] hover:bg-[#408A71] px-7 py-3 transition"
           >
-            Get Demo
-            <ArrowUpRight
-              size={16}
-              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </a>
+            <span className="inline-flex items-center gap-2 text-white text-sm font-medium tracking-wide">
+              Join Early Access
+              <ArrowUpRight
+                size={16}
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </span>
+            <span className="text-[10.5px] text-[#B0E4CC]/90 tracking-wide mt-0.5">
+              12 months free for brands.
+            </span>
+          </Link>
           <button
             type="button"
             data-testid="hero-cta-secondary"

@@ -12,6 +12,7 @@ import FinalCTA from "@/components/valar/FinalCTA";
 import Footer from "@/components/valar/Footer";
 import TryValarFitModal from "@/components/valar/TryValarFitModal";
 import TryDisclaimerModal from "@/components/valar/TryDisclaimerModal";
+import EarlyAccess from "@/pages/EarlyAccess";
 
 function Landing() {
   const [disclaimerOpen, setDisclaimerOpen] = React.useState(false);
@@ -50,6 +51,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Landing />} />
+          <Route path="/early-access" element={<EarlyAccess />} />
         </Routes>
       </BrowserRouter>
     </div>
