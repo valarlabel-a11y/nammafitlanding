@@ -44,7 +44,7 @@ export default function Differentiation() {
     <section
       id="features"
       data-testid="differentiation-section"
-      className="relative py-28 md:py-36 px-6 md:px-12"
+      className="relative py-28 md:py-36 px-6 md:px-12 [content-visibility:auto] [contain-intrinsic-size:1100px]"
     >
       <div className="max-w-7xl mx-auto">
         <motion.div

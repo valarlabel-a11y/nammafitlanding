@@ -50,6 +50,7 @@ export default function Infrastructure() {
 
     let played = false;
     let raf = 0;
+    let onScroll = null;
 
     const animate = () => {
       const max = el.scrollWidth - el.clientWidth;
@@ -58,23 +59,37 @@ export default function Infrastructure() {
       const target = max;
       const duration = 7000; // ms — ultra-smooth single pass
       const startTime = performance.now();
-      // easeInOutCubic — gentle accel + decel, no abrupt start/stop, feels cinematic
+      // easeInOutCubic — gentle accel + decel, no abrupt start/stop
       const ease = (t) =>
         t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-      // Bail out if the user interacts mid-animation (touch/wheel)
+      // Stop ONLY if the user actually drags the carousel horizontally.
+      // We do this by tracking the difference between the actual scrollLeft
+      // and the value we last set programmatically — a user swipe will push
+      // scrollLeft well beyond the expected value, while vertical page
+      // scrolling won't change scrollLeft at all.
+      let lastSetScroll = start;
       let interrupted = false;
-      const cancel = () => {
-        interrupted = true;
+      onScroll = () => {
+        if (Math.abs(el.scrollLeft - lastSetScroll) > 4) {
+          interrupted = true;
+        }
       };
-      el.addEventListener("touchstart", cancel, { passive: true, once: true });
-      el.addEventListener("wheel", cancel, { passive: true, once: true });
+      el.addEventListener("scroll", onScroll, { passive: true });
 
       const step = (now) => {
-        if (interrupted) return;
+        if (interrupted) {
+          el.removeEventListener("scroll", onScroll);
+          return;
+        }
         const t = Math.min(1, (now - startTime) / duration);
-        el.scrollLeft = start + (target - start) * ease(t);
-        if (t < 1) raf = requestAnimationFrame(step);
+        lastSetScroll = start + (target - start) * ease(t);
+        el.scrollLeft = lastSetScroll;
+        if (t < 1) {
+          raf = requestAnimationFrame(step);
+        } else {
+          el.removeEventListener("scroll", onScroll);
+        }
       };
       raf = requestAnimationFrame(step);
     };
@@ -90,13 +105,16 @@ export default function Infrastructure() {
           }
         });
       },
-      { threshold: 0.35 },
+      // Lower threshold so the animation triggers reliably even on tall
+      // sections that never reach 35% of the viewport
+      { threshold: 0.15 },
     );
     io.observe(el);
 
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
+      if (onScroll) el.removeEventListener("scroll", onScroll);
     };
   }, []);
 

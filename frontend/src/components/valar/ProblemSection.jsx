@@ -6,7 +6,7 @@ export default function ProblemSection() {
     <section
       id="problem"
       data-testid="problem-section"
-      className="relative py-28 md:py-40 px-6 md:px-12 overflow-hidden"
+      className="relative py-28 md:py-40 px-6 md:px-12 overflow-hidden [content-visibility:auto] [contain-intrinsic-size:1100px]"
     >
       {/* subtle fashion backdrop */}
       <div

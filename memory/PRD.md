@@ -34,10 +34,22 @@ Build a premium, ultra-modern SaaS website for "ValarFit" — an AI-powered fit 
 - Glass panels, conic gradient border on demo, grain/grid overlays, animated orb, marquee, shine effect
 - Testing: 9/9 backend pytest + full frontend Playwright pass
 
+## Changes (2026-02-11)
+- Migrated frontend from CRA + Craco to **Vite 5** (custom HMR patch in `vite.config.js` neutralises preview-proxy reload loop — DO NOT REMOVE).
+- Hero: removed stock video, replaced with CSS atmospheric gradient.
+- Infrastructure: smooth **7-second mobile-only horizontal auto-scroll**; survives vertical page scroll (uses `scrollLeft` divergence to detect real drag).
+- Differentiation: 4 themed background images + pure-white text overlays.
+- New `/early-access` page + backend `POST/GET /api/early-access` endpoints (saves to MongoDB).
+- CTAs: "Get Demo" → **"Join Early Access" (12 months free for brands.)**.
+- **Boot loader** (`#nf-boot` in `index.html`): inline NammaFit splash screen with animated progress bar + min 700ms dwell, removed by `src/index.jsx` once React mounts.
+- **Lazy loading**: `loading="lazy" decoding="async"` on the ForBrands hero image; YouTube iframe in ActionSpeaks is mounted only when section enters viewport (IntersectionObserver, 300px rootMargin); below-fold sections (ProblemSection, Differentiation, ForBrands, ActionSpeaks) use `content-visibility:auto` + `contain-intrinsic-size`.
+- **New `ActionSpeaks` section** (above Infrastructure): bold "Let action speak / instead of text." heading + cinematic 16:9 YouTube embed (currently `HGZ_6MwPyFc` at t=3763, swappable).
+- **ForBrands rework**: removed the `POST /v1/fit/recommend` code block and replaced it with a styled image card (model+rack image + overlaid "One script tag. Fit, decided in milliseconds." copy).
+
 ## Backlog (P0 → P2)
-- P0: none (MVP complete)
-- P1: Add real hero background video once user supplies URL
-- P1: Lead capture modal (email + brand) wired to MongoDB + simple admin view
+- P1: Reconcile NammaFit vs ValarFit branding across UI, backend strings, and PRD
+- P1: Replace the placeholder YouTube reel in ActionSpeaks with the brand's own production video
+- P2: Refactor `InteractiveDemo.jsx` (~894 lines) into smaller components
 - P2: Dedicated /demo page with API explorer and live code snippet
 - P2: Add scroll-triggered parallax and section transitions
 - P2: i18n + testimonial / logos of partner brands

@@ -5,6 +5,7 @@ import Navbar from "@/components/valar/Navbar";
 import Hero from "@/components/valar/Hero";
 import ProblemSection from "@/components/valar/ProblemSection";
 import HowItWorks from "@/components/valar/HowItWorks";
+import ActionSpeaks from "@/components/valar/ActionSpeaks";
 import Infrastructure from "@/components/valar/Infrastructure";
 import Differentiation from "@/components/valar/Differentiation";
 import ForBrands from "@/components/valar/ForBrands";
@@ -28,6 +29,7 @@ function Landing() {
         <Hero onTryClick={handleTryClick} />
         <ProblemSection />
         <HowItWorks />
+        <ActionSpeaks />
         <Infrastructure />
         <Differentiation />
         <ForBrands />

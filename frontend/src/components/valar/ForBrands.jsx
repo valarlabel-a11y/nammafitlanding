@@ -18,7 +18,7 @@ export default function ForBrands() {
     <section
       id="brands"
       data-testid="brands-section"
-      className="relative py-28 md:py-36 px-6 md:px-12 overflow-hidden"
+      className="relative py-28 md:py-36 px-6 md:px-12 overflow-hidden [content-visibility:auto] [contain-intrinsic-size:1100px]"
     >
       <div
         aria-hidden
@@ -88,32 +88,40 @@ export default function ForBrands() {
               delay: 0.15,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="rounded-3xl overflow-hidden glass p-6 md:p-8"
+            className="relative rounded-3xl overflow-hidden glass"
+            data-testid="brands-image-card"
           >
-            <div className="text-[11px] uppercase tracking-[0.28em] text-[#B0E4CC]/80 mb-5">
-              POST /v1/fit/recommend
+            <div className="relative aspect-[4/3] md:aspect-[5/4]">
+              <img
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwxfHxmYXNoaW9uJTIwc3R1ZGlvJTIwbW9kZWx8ZW58MHx8fHwxNzc4NDc3NzY3fDA&ixlib=rb-4.1.0&q=85"
+                alt="A model trying on a perfectly fitting garment — NammaFit in production."
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              {/* Dark gradient overlay for legibility of overlaid copy */}
+              <div
+                aria-hidden
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(9,20,19,0.15) 0%, rgba(9,20,19,0.55) 60%, rgba(9,20,19,0.9) 100%)",
+                }}
+              />
+              {/* Overlaid label */}
+              <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                <div className="text-[11px] uppercase tracking-[0.32em] text-[#B0E4CC]/85 mb-2">
+                  In production
+                </div>
+                <div className="font-display text-xl md:text-2xl text-white/95 leading-tight max-w-sm">
+                  One script tag.
+                  <br />
+                  <span className="italic text-[#B0E4CC]">
+                    Fit, decided in milliseconds.
+                  </span>
+                </div>
+              </div>
             </div>
-            <pre className="font-mono text-[12.5px] md:text-sm leading-relaxed text-white/80 overflow-x-auto">
-{`{
-  "customer": {
-    "height_cm": 178,
-    "weight_kg": 74,
-    "fit_preference": "regular"
-  },
-  "garment": {
-    "sku": "VLR-TEE-BLK",
-    "type": "t-shirt"
-  }
-}
-
-→ {
-  "size": "L",
-  "confidence": 92,
-  "explanation": "Shoulder and chest
-    metrics align with L; regular
-    fit preserves drape."
-}`}
-            </pre>
           </motion.div>
         </div>
 
