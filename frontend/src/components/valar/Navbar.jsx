@@ -8,6 +8,7 @@ const links = [
   { label: "How It Works", href: "#how-it-works" },
   { label: "Demo", href: "#demo" },
   { label: "B2B", href: "#brands" },
+  { label: "Blog", href: "/blog", route: true },
 ];
 
 export default function Navbar() {
@@ -33,13 +34,23 @@ export default function Navbar() {
         <ul className="hidden md:flex items-center gap-10">
           {links.map((l) => (
             <li key={l.href}>
-              <a
-                data-testid={`nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
-                href={l.href}
-                className="text-[13px] tracking-[0.18em] uppercase text-white/60 hover:text-[#B0E4CC] transition-colors"
-              >
-                {l.label}
-              </a>
+              {l.route ? (
+                <Link
+                  data-testid={`nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  to={l.href}
+                  className="text-[13px] tracking-[0.18em] uppercase text-white/60 hover:text-[#B0E4CC] transition-colors"
+                >
+                  {l.label}
+                </Link>
+              ) : (
+                <a
+                  data-testid={`nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  href={l.href}
+                  className="text-[13px] tracking-[0.18em] uppercase text-white/60 hover:text-[#B0E4CC] transition-colors"
+                >
+                  {l.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -74,13 +85,23 @@ export default function Navbar() {
           <ul className="px-6 py-6 flex flex-col gap-4">
             {links.map((l) => (
               <li key={l.href}>
-                <a
-                  onClick={() => setOpen(false)}
-                  href={l.href}
-                  className="block text-sm tracking-[0.18em] uppercase text-white/70 hover:text-[#B0E4CC]"
-                >
-                  {l.label}
-                </a>
+                {l.route ? (
+                  <Link
+                    to={l.href}
+                    onClick={() => setOpen(false)}
+                    className="block text-sm tracking-[0.18em] uppercase text-white/70 hover:text-[#B0E4CC]"
+                  >
+                    {l.label}
+                  </Link>
+                ) : (
+                  <a
+                    onClick={() => setOpen(false)}
+                    href={l.href}
+                    className="block text-sm tracking-[0.18em] uppercase text-white/70 hover:text-[#B0E4CC]"
+                  >
+                    {l.label}
+                  </a>
+                )}
               </li>
             ))}
             <li>
